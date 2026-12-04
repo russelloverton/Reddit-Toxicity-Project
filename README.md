@@ -2,7 +2,19 @@
 This is the project my group and I did for my junior year linguistics/cs course that was about social media.
 We were curious whether people who participate in 'toxic' subreddits were more likely to be toxic in unrelated subreddits. 
 
-This repo contains the python script used to classify every comment, along with our research poster and final paper. 
+This repo contains the python script used to classify every comment, along with our research poster and final paper. Below is a brief
+explanation of the project. First, I want to go over details on the script, though.
+
+## The Script
+socialmediaproject.py is the script that we ran in Google Colab to download all the Reddit comments form ConvoKit, run them through toxic-bert, 
+and then save them to my Google Drive (and eventually duckdb on my server). It's specifically set up for an A100 GPU, though it can easily
+be altered to be able to run on other GPUs such as an H100. For reference, it took 2-3 days on an A100 with high ram turned on.
+
+Things to be aware of:
+  - If you run this on Colab, you have to keep your computer on the whole time. If you close your computer or turn it off, Colab will stop everything. To remedy this, the script saves the work as it goes and won't rescore the same subreddit. Because of Colab not letting me close my laptop, I had to walk around campus for 2 or so days with an open laptop so it would continue running. I don't recommend that.
+  - I fixed a number of bugs that made Colab crash, especially ones that ran into ram limits. However, I haven't tested it with subreddits other than the ones we used, or with other classifiers. It's likely that it would not be able to handle large classifiers or decision models. I had to restart this around 15 times because it kept running into new issues as it got further along the corpus.
+  - The size of the files is large (≈40 GB), so you'll need to have plenty of space in your Google Drive if this is run on Colab.
+  - ConvoKit is incredibly slow to download, so be prepared for that to take a day or so. 
 
 ## Introduction 
 Reddit hosts over 100k communities, known as subreddits, and users often participate in multiple subreddits with different topics. 
